@@ -1736,7 +1736,7 @@ var b=document.body;b.classList.add('r20ended');
 var promo=/活動速查|促銷|折扣/.test(document.title)&&!/速讀檔案/.test(document.title);
 if(promo)b.classList.add('r20promo');
 var d=document.createElement('div');d.id='r20exp';d.setAttribute('role','status');
-d.innerHTML=promo?'<b>12 月活動已於 12/31 結束。</b>以下是 12 月的內容，僅供參考，不要再對客人報這些折扣；1 月折扣辦法更新後會換上新內容；1 月 Push Money 名單已換上。實際折抵以 POS 為準。'
+d.innerHTML=promo?'<b>12 月活動已於 12/31 結束。</b>「本月全館活動」裡標「進行中」的還可以用；變灰的是 12 月折扣，不要再對客人報；1 月折扣辦法更新後會換上新內容；1 月 Push Money 名單已換上。實際折抵以 POS 為準。'
  :'<b>12 月活動已於 12/31 結束，</b>商品卡上的 12 月折扣標示已先收起；1 月折扣辦法更新後會再補上；1 月 Push Money 名單已換上。實際折抵以 POS 為準。';
 var host=document.querySelector('.wrap')||document.getElementById('main')||b;
 if(promo&&host.parentNode)host.insertBefore(d,host.firstChild);
@@ -1808,7 +1808,7 @@ section.card .en,#r16home .en,.en,i.en,.navhead .sub{font-style:normal!important
   pm.hidden=!on; document.body.classList.toggle('r55pm',on);
  });
 })();</script><script id="psh-js" defer src="https://xsos32-design.github.io/promotion/share.js?v=3eaddf14"></script>
-<style id="r445-pm-css">body.r20ended.r20promo .wrap>#view-wall.pmok{opacity:1;filter:none}</style><script id="r445-pm-js">(function(){var now=new Date();try{var q=/[?&]now=(\d{4})-(\d{2})-(\d{2})/.exec(location.search);if(q)now=new Date(+q[1],+q[2]-1,+q[3],12);}catch(e){}
+<style id="r447-keep">body.r20ended.r20promo .wrap>#view-sheet{opacity:1;filter:none}body.r20ended.r20promo #view-sheet>*:not(:has(.anv-today)):not(.anv-today){opacity:.45;filter:grayscale(.6)}</style><style id="r445-pm-css">body.r20ended.r20promo .wrap>#view-wall.pmok{opacity:1;filter:none}</style><script id="r445-pm-js">(function(){var now=new Date();try{var q=/[?&]now=(\d{4})-(\d{2})-(\d{2})/.exec(location.search);if(q)now=new Date(+q[1],+q[2]-1,+q[3],12);}catch(e){}
 var N=now>=new Date(2027,0,1),bs=document.querySelectorAll('[data-pmm]');function go(m){document.getElementById('pmdec').hidden=m!=='12';document.getElementById('pmjan').hidden=m!=='1';[].forEach.call(bs,function(b){b.classList.toggle('on',b.dataset.pmm===m)});document.getElementById('pmcnt').textContent=(m==='1'?68:48)+' 項';M=m;ok();}
 var M='12';function ok(){var w=document.getElementById('pmwall'),v=document.getElementById('view-wall');if(v)v.classList.toggle('pmok',!w.hidden&&M==='1');}
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-pw]'))setTimeout(ok,0)});
